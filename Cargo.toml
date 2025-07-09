@@ -16,7 +16,7 @@ default = []
 
 [dependencies]
 serde = { version = "1.0", features = ["derive"], optional = true }
-ttf-parser = { version = "0.20", optional = true }
+ttf-parser = { version = "0.25", optional = true }
 
 [[example]]
 name = "reshape_line"
