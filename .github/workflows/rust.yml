@@ -18,11 +18,17 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
 
     steps:
-      - uses: actions/checkout@v3
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
       - name: Build
         run: cargo build --all-features --verbose
-      - name: Run tests
+
+      - name: Tests
         run: cargo test --all-features --verbose
       - name: Clippy
+
         run: cargo clippy --all-features --verbose -- -D warnings
